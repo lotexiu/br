@@ -1,6 +1,6 @@
 {
   "name": "@lotexiu/br",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": false,
   "license": "MIT",
   "repository": {
@@ -40,19 +40,21 @@
     "access": "public"
   },
   "scripts": {
-    "build": "pnpm clean && vite build && tsc -p tsconfig.json",
+    "build": "pnpm clean && vite build && tsc -p tsconfig.json --declarationMap false && tsx --tsconfig ../typescript/tsconfig.json ../typescript/src/.scripts/publish/declaration-extensions.ts",
     "clean": "rm -rf dist",
     "check-types": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "release": "pnpm build && pnpm publish --access public"
   },
   "peerDependencies": {
-    "@lotexiu/typescript": ">=2.0.0"
+    "@lotexiu/typescript": "^3.0.0"
   },
   "devDependencies": {
     "@lotexiu/typescript": "workspace:*",
     "@lotexiu/typescript-config": "workspace:*",
     "typescript": "^6.0.3",
     "vite": "^8.0.16",
-    "vitest": "^4.1.9"
+    "vitest": "^4.1.9",
+    "tsx": "^4.19.0"
   }
 }
