@@ -23,4 +23,6 @@ function group(text: string, sizes: readonly number[], separators: readonly stri
 const onlyDigits = (text: string) => text.replace(/\D/g, '');
 const onlyAlphanumeric = (text: string) => text.replace(/[^0-9A-Za-z]/g, '');
 
-export { ok, fail, defineDocument, group, onlyDigits, onlyAlphanumeric };
+const hasLetters = (text: string) => /[A-Za-z]/.test(text);
+
+export { ok, fail, defineDocument, group, onlyDigits, onlyAlphanumeric, hasLetters };

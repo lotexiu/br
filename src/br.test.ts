@@ -66,3 +66,13 @@ describe('CNPJ: alfanumérico e numérico convivem', () => {
 		expect(cnpj.isValid('12.ABD.345/01DE-35')).toBe(false);
 	});
 });
+
+describe('documentos com letras ao redor', () => {
+	it('CPF e CEP recusam com o motivo characters', () => {
+		expect(cpf.check('abc529.982.247-25xyz')).toEqual(cpf.check('a'));
+		expect(cpf.isValid('abc529.982.247-25xyz')).toBe(false);
+		expect(cpf.isValid(' 529.982.247-25 ')).toBe(true);
+		expect(cep.isValid('CEP 01310-100')).toBe(false);
+		expect(cep.isValid('01310-100')).toBe(true);
+	});
+});

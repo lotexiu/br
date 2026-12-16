@@ -1,6 +1,6 @@
 import { ChecksumUtils } from '@lotexiu/typescript';
 import type { TWeightedSpec } from '@lotexiu/typescript';
-import { defineDocument, fail, group, ok, onlyDigits } from './document';
+import { defineDocument, fail, group, ok, onlyDigits, hasLetters } from './document';
 
 const CPF_LENGTH = 11;
 const BASE_LENGTH = 9;
@@ -16,6 +16,7 @@ const cpf = defineDocument({
 		return digits.length === CPF_LENGTH ? group(digits, [3, 3, 3, 2], ['.', '.', '-']) : text;
 	},
 	check(text) {
+		if (hasLetters(text)) return fail('characters');
 		const digits = onlyDigits(text);
 		if (digits === '') return fail('empty');
 		if (digits.length !== CPF_LENGTH) return fail('length');

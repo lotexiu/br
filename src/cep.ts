@@ -1,4 +1,4 @@
-import { defineDocument, fail, group, ok, onlyDigits } from './document';
+import { defineDocument, fail, group, ok, onlyDigits, hasLetters } from './document';
 
 const CEP_LENGTH = 8;
 
@@ -10,6 +10,7 @@ const cep = defineDocument({
 		return digits.length === CEP_LENGTH ? group(digits, [5, 3], ['-']) : text;
 	},
 	check(text) {
+		if (hasLetters(text)) return fail('characters');
 		const digits = onlyDigits(text);
 		if (digits === '') return fail('empty');
 		return digits.length === CEP_LENGTH ? ok(digits) : fail('length');
